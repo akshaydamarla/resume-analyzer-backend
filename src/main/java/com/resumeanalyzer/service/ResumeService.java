@@ -3,11 +3,10 @@ package com.resumeanalyzer.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import com.resumeanalyzer.entity.Resume;
+import com.resumeanalyzer.exception.ResumeNotFoundException;
 import com.resumeanalyzer.repository.ResumeRepository;
 
 @Service
@@ -36,8 +35,10 @@ public class ResumeService {
 	}
 	
 	//returning record by id
-	public Optional<Resume> findbyid(long id) {
-		return repository.findById(id);
+	public Resume findbyid(long id) {
+		return repository.findById(id).orElseThrow(()->
+			 new ResumeNotFoundException("Resume not found with id: "+id));
+		
 	}
 	
 	//deleting a record by id

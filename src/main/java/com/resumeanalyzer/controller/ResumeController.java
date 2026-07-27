@@ -41,19 +41,13 @@ public class ResumeController {
 	
 	@GetMapping("/getbyid/{id}")
 	public ResponseEntity<Resume> getByid(@PathVariable long id){
-		Optional<Resume> resume = resumeService.findbyid(id);
-		if(resume.isEmpty()) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-		}
-		return ResponseEntity.status(HttpStatus.OK).body(resume.get());
+		Resume resume = resumeService.findbyid(id);
+		return ResponseEntity.status(HttpStatus.OK).body(resume);
 	}
 	
 	@PutMapping("/update/{id}")
 	public ResponseEntity<Resume> updatebyid(@RequestBody Resume resume,@PathVariable long id){
-		Optional<Resume> res = resumeService.findbyid(id);
-		if(res.isEmpty()) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-		}
+		Resume res = resumeService.findbyid(id);
 		Resume re = resumeService.saveResume(resume);
 		return ResponseEntity.status(HttpStatus.OK).body(re);
 		
@@ -61,10 +55,7 @@ public class ResumeController {
 	
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<Resume> deletebyid(@PathVariable long id){
-		Optional<Resume> res = resumeService.findbyid(id);
-		if(res.isEmpty()) {
-			return ResponseEntity.notFound().build();
-		}
+		Resume res = resumeService.findbyid(id);
 		resumeService.deletebyid(id);
 		return ResponseEntity.noContent().build();
 	}
